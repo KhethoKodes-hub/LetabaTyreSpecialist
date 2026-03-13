@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letaba Tyre Specialist • Our Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c0151a;
+      --red-vivid: #e8202a;
+      --red-dim: #7a0e12;
+      --navy: #06122a;
+      --navy-mid: #0d1f45;
+      --navy-light: #16305e;
+      --white: #f7f8fc;
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--navy);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+    /* noise overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px; opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(6,18,42,0.7);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(192,21,26,0.3);
+      transition: all 0.3s ease;
+    }
+    nav.scrolled { background: rgba(6,18,42,0.97); }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-logo .ring {
+      width: 42px; height: 42px; border: 3px solid var(--red-vivid);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; position: relative;
+    }
+    .nav-logo .ring::before {
+      content: ''; position: absolute; inset: 3px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, var(--red), transparent); opacity: 0.5;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(247,248,252,0.7);
+      text-decoration: none; padding: 0.4rem 0.8rem; position: relative; transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; right: 50%;
+      height: 2px; background: var(--red-vivid); transition: left 0.3s, right 0.3s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { left: 0.8rem; right: 0.8rem; }
+    .nav-links a.active { color: #fff; }
+    .nav-links a.active::after { left: 0.8rem; right: 0.8rem; }
+
+    .btn-primary {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; letter-spacing: 0.12em; font-size: 0.9rem;
+      padding: 0.6rem 1.5rem;
+      background: linear-gradient(135deg, var(--red-vivid), var(--red-dim));
+      border: none; border-radius: 6px; color: #fff; cursor: pointer;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(192,21,26,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,32,42,0.5); }
+
+    /* ── SERVICES HERO ── */
+    .services-hero {
+      min-height: 80vh; display: flex; align-items: flex-end;
+      position: relative; overflow: hidden; padding: 7rem 2rem 5rem;
+    }
+    .services-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1586227740560-8cf2732c1531?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover; background-position: center 40%;
+      filter: brightness(0.22) saturate(0.5);
+    }
+    .services-hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(155deg, rgba(6,18,42,0.98) 0%, rgba(13,31,69,0.82) 40%, rgba(122,14,18,0.5) 100%);
+    }
+    .services-hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--red-vivid); padding: 0.35rem 1rem;
+      border: 1px solid rgba(232,32,42,0.4); border-radius: 99px; margin-bottom: 1.5rem;
+      background: rgba(192,21,26,0.1);
+    }
+    .glow-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red-vivid); box-shadow: 0 0 12px var(--red-vivid); margin-right: 0.5rem; }
+
+    .hero-title-xl {
+      font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.88;
+      background: linear-gradient(175deg, #ffffff 0%, rgba(247,248,252,0.5) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-title-xl .accent { -webkit-text-fill-color: var(--red-vivid); }
+
+    .hero-service-pills {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .pill {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.5rem 1.2rem; border-radius: 99px;
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1); color: rgba(247,248,252,0.8);
+      transition: all 0.25s; cursor: default;
+    }
+    .pill:hover { background: rgba(192,21,26,0.2); border-color: rgba(192,21,26,0.5); color: #fff; }
+
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(247,248,252,0.4);
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, transparent, var(--red-vivid));
+      animation: scroll-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse { 0%,100%{opacity:0.3;transform:scaleY(0.8)} 50%{opacity:1;transform:scaleY(1)} }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; position: relative; z-index: 1; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--red-vivid); margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-label::before { content: ''; display: block; width: 32px; height: 2px; background: var(--red-vivid); }
+    .section-title { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; color: var(--white); }
+    .deco-line { display: block; width: 60px; height: 3px; margin: 1.5rem 0; background: linear-gradient(90deg, var(--red-vivid), transparent); }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap { background: var(--red-vivid); overflow: hidden; padding: 0.8rem 0; }
+    .marquee-track {
+      display: flex; gap: 3rem; white-space: nowrap;
+      animation: marquee 22s linear infinite;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.15em;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SERVICE CARDS GRID ── */
+    .services-section {
+      background: radial-gradient(ellipse at 90% 10%, rgba(192,21,26,0.1) 0%, transparent 55%),
+                  radial-gradient(ellipse at 0% 90%, rgba(22,48,94,0.4) 0%, transparent 55%),
+                  var(--navy);
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+
+    /* big featured card spans 2 cols */
+    .service-card-featured { grid-column: span 2; }
+
+    .service-card {
+      position: relative; border-radius: 24px; overflow: hidden;
+      cursor: pointer; min-height: 420px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.45s ease;
+    }
+    .service-card:hover { transform: translateY(-10px) scale(1.01); box-shadow: 0 30px 60px -20px rgba(192,21,26,0.45); }
+    .service-card-featured { min-height: 500px; }
+
+    .card-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      filter: brightness(0.28) saturate(0.65);
+      transition: filter 0.55s ease, transform 0.6s ease;
+    }
+    .service-card:hover .card-bg { filter: brightness(0.4) saturate(0.85); transform: scale(1.06); }
+
+    .card-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(6,18,42,0.97) 100%);
+      transition: background 0.4s;
+    }
+    .service-card:hover .card-gradient {
+      background: linear-gradient(180deg, rgba(192,21,26,0.08) 0%, rgba(6,18,42,0.97) 100%);
+    }
+
+    /* red corner accent */
+    .service-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.4s;
+    }
+    .service-card:hover::before { border-color: rgba(192,21,26,0.5); }
+
+    /* top glow line on hover */
+    .service-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 4; border-radius: 24px 24px 0 0;
+      background: linear-gradient(90deg, var(--red-vivid), transparent);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .card-content {
+      position: relative; z-index: 2; padding: 2rem 2rem 2.2rem;
+      transform: translateY(1.5rem); transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .service-card:hover .card-content { transform: translateY(0); }
+    .service-card-featured .card-content { padding: 2.5rem 2.5rem 2.8rem; }
+
+    .card-num {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--red-vivid); margin-bottom: 0.3rem;
+    }
+    .card-icon {
+      font-size: 2.8rem; margin-bottom: 0.6rem;
+      opacity: 0; transform: scale(0.5) rotate(-10deg);
+      transition: all 0.45s 0.05s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .service-card:hover .card-icon { opacity: 1; transform: scale(1) rotate(0deg); }
+    .service-card-featured .card-icon { font-size: 3.5rem; }
+
+    .card-title { font-size: 2.2rem; line-height: 1; color: #fff; }
+    .service-card-featured .card-title { font-size: 3rem; }
+
+    .card-tag {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-vivid);
+      margin: 0.3rem 0 0.7rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem; color: rgba(247,248,252,0.65); line-height: 1.6;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.45s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .service-card:hover .card-desc { max-height: 5rem; opacity: 1; }
+
+    .card-badge {
+      display: inline-block; margin-top: 0.75rem;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.3rem 0.9rem; border-radius: 99px;
+      background: rgba(192,21,26,0.2); border: 1px solid rgba(192,21,26,0.4);
+      color: var(--red-vivid);
+      opacity: 0; transform: translateY(8px);
+      transition: all 0.4s 0.1s ease;
+    }
+    .service-card:hover .card-badge { opacity: 1; transform: translateY(0); }
+
+    .card-arrow {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem;
+      letter-spacing: 0.1em; font-weight: 700; text-transform: uppercase;
+      color: var(--red-vivid); margin-top: 0.8rem;
+      opacity: 0; transform: translateX(-12px);
+      transition: all 0.35s 0.12s ease;
+    }
+    .service-card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ── PROMISE BAND ── */
+    .promise-band {
+      position: relative; overflow: hidden; border-radius: 28px;
+      margin: 0 2rem;
+    }
+    .promise-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1619642751034-765adb962a0c?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      filter: brightness(0.15) saturate(0.4);
+    }
+    .promise-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(6,18,42,0.97) 0%, rgba(122,14,18,0.7) 60%, rgba(6,18,42,0.95) 100%);
+    }
+    .promise-content {
+      position: relative; z-index: 2; padding: 4rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .promise-text {}
+    .promise-text .big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; color: #fff;
+    }
+    .promise-text .big .red { color: var(--red-vivid); }
+    .promise-text p { color: rgba(247,248,252,0.6); max-width: 520px; line-height: 1.8; margin-top: 1rem; font-size: 1rem; }
+
+    .promise-icon-box {
+      background: rgba(6,18,42,0.6); backdrop-filter: blur(20px);
+      border: 1px solid rgba(192,21,26,0.35);
+      padding: 2.5rem; border-radius: 20px; text-align: center; flex-shrink: 0;
+    }
+    .promise-icon-box .emoji { font-size: 4rem; line-height: 1; }
+    .promise-icon-box blockquote {
+      font-family: 'Barlow Condensed', sans-serif; font-style: italic;
+      font-size: 1rem; color: rgba(247,248,252,0.65); line-height: 1.6; margin-top: 1rem; max-width: 220px;
+    }
+
+    /* ── FULL SERVICE LIST PANEL ── */
+    .list-section { background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%); }
+    .list-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
+
+    .list-panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 24px; padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .list-panel::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px 0 0 4px;
+      background: linear-gradient(180deg, var(--red-vivid), var(--red-dim));
+    }
+    .list-panel h3 { font-size: 2rem; color: var(--red-vivid); margin-bottom: 1.5rem; }
+
+    .list-item {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.25s;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover { padding-left: 0.5rem; }
+
+    .list-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--red-vivid);
+      line-height: 1; flex-shrink: 0; width: 2rem; text-align: center;
+    }
+    .list-text-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: #fff; line-height: 1; }
+    .list-text-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red-vivid); margin-top: 0.1rem; }
+
+    /* contact panel */
+    .contact-panel {
+      background: rgba(6,18,42,0.7); backdrop-filter: blur(20px);
+      border: 1px solid rgba(192,21,26,0.3); border-radius: 24px; padding: 2.5rem;
+      position: relative;
+    }
+    .contact-panel::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 24px 24px 0 0;
+      background: linear-gradient(90deg, var(--red-vivid), var(--red-dim));
+    }
+
+    .contact-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.25s;
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row:hover { padding-left: 0.5rem; }
+
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      background: rgba(192,21,26,0.15); border: 1px solid rgba(192,21,26,0.3);
+      transition: background 0.2s;
+    }
+    .contact-row:hover .contact-icon { background: rgba(192,21,26,0.3); }
+
+    .contact-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(247,248,252,0.4); margin-bottom: 0.15rem; }
+    .contact-val { font-size: 0.9rem; color: var(--white); font-weight: 500; }
+
+    .reg-strip {
+      margin-top: 1.5rem; padding: 1.2rem 1.5rem; border-radius: 14px;
+      background: rgba(192,21,26,0.08); border: 1px solid rgba(192,21,26,0.2);
+    }
+    .reg-strip p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; color: rgba(247,248,252,0.5); line-height: 1.8; }
+    .reg-strip strong { color: var(--red-vivid); }
+
+    .promise-quote {
+      margin-top: 1.5rem; padding: 1.5rem; border-radius: 14px; text-align: center;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    }
+    .promise-quote .q { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: #fff; }
+    .promise-quote .sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(247,248,252,0.4); margin-top: 0.3rem; }
+
+    .owned-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em;
+      padding: 0.35rem 0.9rem; border-radius: 99px;
+      border: 1px solid rgba(192,21,26,0.3); color: var(--red-vivid);
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); border-top: 1px solid rgba(192,21,26,0.2); padding: 3rem 2rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
+    .footer-brand h3 { font-size: 2.5rem; line-height: 1; }
+    .footer-brand p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; color: rgba(247,248,252,0.4); margin-top: 0.25rem; }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-bottom p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; color: rgba(247,248,252,0.3); }
+
+    /* ANIMATIONS */
+    @keyframes fade-up { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .anim-1 { animation: fade-up 0.8s ease both; }
+    .anim-2 { animation: fade-up 0.8s 0.15s ease both; }
+    .anim-3 { animation: fade-up 0.8s 0.3s ease both; }
+    .anim-4 { animation: fade-up 0.8s 0.45s ease both; }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px) { .services-grid { grid-template-columns: repeat(2,1fr); } .service-card-featured { grid-column: span 2; } }
+    @media(max-width:700px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card-featured { grid-column: span 1; }
+      .list-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .promise-content { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav id="nav">
+    <div class="nav-logo">
+      <div class="ring">🔴</div>
+      <div>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.06em;">
+          <span style="color:var(--red-vivid)">LETABA</span> TYRE
+        </span>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:rgba(247,248,252,0.4);text-transform:uppercase;">SPECIALIST PTY LTD • KURUMAN</div>
+      </div>
+    </div>
+    <div class="nav-links" style="display:flex;gap:0.5rem;">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="btn-primary">📞 083 270 5304</button>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="services-hero">
+    <div class="services-hero-bg"></div>
+    <div class="services-hero-content">
+
+      <div class="eyebrow anim-1">
+        <span class="glow-dot"></span>
+        What We Do &nbsp;·&nbsp; 6 Specialist Services
+      </div>
+
+      <h1 class="hero-title-xl anim-2">
+        OUR<br>
+        <span class="accent">SERVICES</span>
+      </h1>
+
+      <p class="anim-3" style="font-size:1.1rem;font-weight:300;line-height:1.7;color:rgba(247,248,252,0.65);max-width:520px;margin:1.5rem 0 0;">
+        From a fast puncture fix to a full exhaust replacement — Letaba Tyre Specialist delivers precision, quality and professionalism every single time.
+      </p>
+
+      <div class="hero-service-pills anim-4">
+        <span class="pill">🛞 Puncture Repair</span>
+        <span class="pill">⚖️ Wheel Balancing</span>
+        <span class="pill">📐 Wheel Alignment</span>
+        <span class="pill">💰 Tyre Sales</span>
+        <span class="pill">🔊 Exhaust Repair</span>
+        <span class="pill">🔩 Shocks Repair</span>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MARQUEE ═══════════════ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>⚫ PUNCTURE REPAIR</span>
+      <span>◈ WHEEL BALANCING</span>
+      <span>◈ WHEEL ALIGNMENT</span>
+      <span>◈ TYRE SALES</span>
+      <span>◈ EXHAUST REPAIR</span>
+      <span>◈ SHOCKS REPLACEMENT</span>
+      <span>◈ KURUMAN 8460</span>
+      <span>◈ WE DELIVER GOOD SERVICES</span>
+      <span>⚫ PUNCTURE REPAIR</span>
+      <span>◈ WHEEL BALANCING</span>
+      <span>◈ WHEEL ALIGNMENT</span>
+      <span>◈ TYRE SALES</span>
+      <span>◈ EXHAUST REPAIR</span>
+      <span>◈ SHOCKS REPLACEMENT</span>
+      <span>◈ KURUMAN 8460</span>
+      <span>◈ WE DELIVER GOOD SERVICES</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SERVICES GRID ═══════════════ -->
+  <section class="services-section" id="services">
+    <div class="section-inner">
+      <div class="section-label">Specialized Work</div>
+      <h2 class="section-title">6 Services,<br><span style="color:var(--red-vivid)">One Address</span></h2>
+
+      <div class="services-grid">
+
+        <!-- FEATURED: Puncture Repair -->
+        <div class="service-card service-card-featured">
+          <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=2070&auto=format&fit=crop');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content">
+            <div class="card-icon">🛞</div>
+            <div class="card-num">01 — Tyre Repair</div>
+            <div class="card-title">Puncture Repair</div>
+            <div class="card-tag">Fast · Durable · Roadworthy</div>
+            <div class="card-desc">Quick, reliable puncture repairs for cars and light trucks. We ensure your tyre is safe and roadworthy — back on the road in no time.</div>
+            <span class="card-badge">Part of Tyre Repair</span>
+            <div class="card-arrow">Book Now →</div>
+          </div>
+        </div>
+
+        <!-- Wheel Balancing -->
+        <div class="service-card">
+          <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1621777413339-4fd564212c71?q=80&w=1080&auto=format&fit=crop');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content">
+            <div class="card-icon">⚖️</div>
+            <div class="card-num">02</div>
+            <div class="card-title">Wheel Balancing</div>
+            <div class="card-tag">Smooth Ride · No Vibration</div>
+            <div class="card-desc">Computerized balancing eliminates vibration and uneven tyre wear for a smooth, safe drive.</div>
+            <span class="card-badge">Precision Weights</span>
+            <div class="card-arrow">Learn More →</div>
+          </div>
+        </div>
+
+        <!-- Wheel Alignment -->
+        <div class="service-card">
+          <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1619642751034-765adb962a0c?q=80&w=1080&auto=format&fit=crop');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content">
+            <div class="card-icon">📐</div>
+            <div class="card-num">03</div>
+            <div class="card-title">Wheel Alignment</div>
+            <div class="card-tag">Camber · Toe · Caster</div>
+            <div class="card-desc">Precision alignment to manufacturer specs extends tyre life and improves handling control.</div>
+            <span class="card-badge">Chassis Geometry</span>
+            <div class="card-arrow">Learn More →</div>
+          </div>
+        </div>
+
+        <!-- Tyre Sales -->
+        <div class="service-card">
+          <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1586227740560-8cf2732c1531?q=80&w=1080&auto=format&fit=crop');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content">
+            <div class="card-icon">💰</div>
+            <div class="card-num">04</div>
+            <div class="card-title">Tyre Sales</div>
+            <div class="card-tag">All Sizes · All Brands</div>
+            <div class="card-desc">New quality tyres — budget to premium. Supply, fitting and balancing included.</div>
+            <span class="card-badge">Stock Always Available</span>
+            <div class="card-arrow">View Stock →</div>
+          </div>
+        </div>
+
+        <!-- Exhaust Repair — FEATURED -->
+        <div class="service-card service-card-featured">
+          <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1607853554432-78cff0a37df0?q=80&w=2070&auto=format&fit=crop');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content">
+            <div class="card-icon">🔊</div>
+            <div class="card-num">05 — Exhaust System</div>
+            <div class="card-title">Exhaust Repair &amp; Replacement</div>
+            <div class="card-tag">Silencers · Pipes · Free Flow</div>
+            <div class="card-desc">Full exhaust system services — from patching leaks to complete free-flow replacement. Handled with precision by our specialists.</div>
+            <span class="card-badge">Repair & Replacement</span>
+            <div class="card-arrow">Book Now →</div>
+          </div>
+        </div>
+
+        <!-- Shocks Repair -->
+        <div class="service-card">
+          <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1080&auto=format&fit=crop');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content">
+            <div class="card-icon">🔩</div>
+            <div class="card-num">06</div>
+            <div class="card-title">Shocks Repair &amp; Replacement</div>
+            <div class="card-tag">Safety · Stability · Control</div>
+            <div class="card-desc">Suspension experts — shock absorbers, struts, and full suspension checks to restore ride comfort.</div>
+            <span class="card-badge">Safety & Control</span>
+            <div class="card-arrow">Learn More →</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROMISE BAND ═══════════════ -->
+  <div class="promise-band" style="margin: 0 2rem 0 2rem; position:relative; z-index:1;">
+    <div class="promise-bg"></div>
+    <div class="promise-content">
+      <div class="promise-text">
+        <div class="section-label" style="color:var(--red-vivid);">Our Guarantee</div>
+        <div class="big">
+          "WE DELIVER<br><span class="red">GOOD SERVICES"</span>
+        </div>
+        <p>
+          We make sure our work is done exactly as the customer requires — giving quality and professional results every time. After every job we make sure our clients see our work on our social pages.
+        </p>
+      </div>
+      <div class="promise-icon-box">
+        <div class="emoji">🔧😊</div>
+        <blockquote>"Customers happy, work visible — that's the Letaba promise."</blockquote>
+        <div style="margin-top:1.2rem;">
+          <span class="owned-badge">🇿🇦 100% Black Owned</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FULL SERVICE LIST + CONTACT ═══════════════ -->
+  <section class="list-section" id="contact">
+    <div class="section-inner">
+      <div class="section-label">The Full Picture</div>
+      <h2 class="section-title">Specialized <span style="color:var(--red-vivid)">Work List</span></h2>
+      <span class="deco-line"></span>
+
+      <div class="list-grid">
+
+        <!-- service list -->
+        <div class="list-panel">
+          <h3>CONTENT OF THE SPECIALIZED WORK</h3>
+          <div class="list-item">
+            <div class="list-num">01</div>
+            <div>
+              <div class="list-text-name">Tyre Repair</div>
+              <div class="list-text-sub">Puncture repair · fast & durable</div>
+            </div>
+          </div>
+          <div class="list-item">
+            <div class="list-num">02</div>
+            <div>
+              <div class="list-text-name">Wheel Balancing</div>
+              <div class="list-text-sub">Precision weights · vibration-free</div>
+            </div>
+          </div>
+          <div class="list-item">
+            <div class="list-num">03</div>
+            <div>
+              <div class="list-text-name">Wheel Alignment</div>
+              <div class="list-text-sub">Camber, toe, caster · manufacturer spec</div>
+            </div>
+          </div>
+          <div class="list-item">
+            <div class="list-num">04</div>
+            <div>
+              <div class="list-text-name">Tyre Replacement / Sales</div>
+              <div class="list-text-sub">All sizes & brands · supply and fit</div>
+            </div>
+          </div>
+          <div class="list-item">
+            <div class="list-num">05</div>
+            <div>
+              <div class="list-text-name">Exhaust Repair & Replacement</div>
+              <div class="list-text-sub">Silencers · pipes · free flow</div>
+            </div>
+          </div>
+          <div class="list-item">
+            <div class="list-num">06</div>
+            <div>
+              <div class="list-text-name">Shocks Repair & Replacement</div>
+              <div class="list-text-sub">Suspension · struts · stability</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- contact panel -->
+        <div class="contact-panel">
+          <h3 style="font-size:2rem;color:var(--red-vivid);margin-bottom:1.5rem;">CONTACT US</h3>
+
+          <div class="contact-row">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Director / WhatsApp</div>
+              <div class="contact-val">083 270 5304 — Abram Letaba</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">lerothodi6601letaba@icloud.com</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📬</div>
+            <div>
+              <div class="contact-label">Alternate Email</div>
+              <div class="contact-val">letabaletaba27@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-val">C10 Cardington, Kuruman 8460</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🏛️</div>
+            <div>
+              <div class="contact-label">Municipality</div>
+              <div class="contact-val">Joe Morolong, Northern Cape</div>
+            </div>
+          </div>
+
+          <div class="reg-strip">
+            <p>
+              <strong>Reg:</strong> 2023/600137/07 &nbsp;·&nbsp;
+              <strong>Tax:</strong> 9753754184 &nbsp;·&nbsp;
+              <strong>Est:</strong> 27 Feb 2023
+            </p>
+          </div>
+
+          <div class="promise-quote">
+            <div class="q">"WE DELIVER GOOD SERVICES"</div>
+            <div class="sub">Letaba Tyre Specialist PTY Ltd</div>
+            <div style="margin-top:0.8rem;"><span class="owned-badge">🇿🇦 100% Black Owned</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3><span style="color:var(--red-vivid)">LETABA</span> TYRE<br>SPECIALIST</h3>
+        <p>PTY LTD · KURUMAN 8460 · EST. 2023</p>
+      </div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-size:1.1rem;color:rgba(247,248,252,0.5);">
+        "Quality service since Monday<br>27 February 2023."
+      </div>
+      <button class="btn-primary" style="font-size:1rem;padding:0.9rem 2rem;">
+        📞 CALL 083 270 5304
+      </button>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2023 Letaba Tyre Specialist (PTY) Ltd · Reg: 2023/600137/07 · Tax: 9753754184 · C10 Cardington, Kuruman, Northern Cape</p>
+      <span class="owned-badge">🇿🇦 100% Black Owned</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+
+</body>
+</html>

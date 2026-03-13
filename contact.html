@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letaba Tyre Specialist • Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c0151a;
+      --red-vivid: #e8202a;
+      --red-dim: #7a0e12;
+      --navy: #06122a;
+      --navy-mid: #0d1f45;
+      --navy-light: #16305e;
+      --white: #f7f8fc;
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--navy); color: var(--white); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+    h1,h2,h3,h4 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px; opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(6,18,42,0.7); backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(192,21,26,0.3); transition: all 0.3s ease;
+    }
+    nav.scrolled { background: rgba(6,18,42,0.97); }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-logo .ring {
+      width: 42px; height: 42px; border: 3px solid var(--red-vivid); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; position: relative;
+    }
+    .nav-logo .ring::before {
+      content: ''; position: absolute; inset: 3px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, var(--red), transparent); opacity: 0.5;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: rgba(247,248,252,0.7);
+      text-decoration: none; padding: 0.4rem 0.8rem; position: relative; transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; right: 50%;
+      height: 2px; background: var(--red-vivid); transition: left 0.3s, right 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a:hover::after, .nav-links a.active::after { left: 0.8rem; right: 0.8rem; }
+
+    .btn-primary {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.12em;
+      font-size: 0.9rem; padding: 0.6rem 1.5rem;
+      background: linear-gradient(135deg, var(--red-vivid), var(--red-dim));
+      border: none; border-radius: 6px; color: #fff; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(192,21,26,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,32,42,0.5); }
+
+    /* ── CONTACT HERO ── */
+    .contact-hero {
+      min-height: 88vh; display: flex; align-items: flex-end;
+      position: relative; overflow: hidden; padding: 7rem 2rem 5rem;
+    }
+    .contact-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover; background-position: center 35%;
+      filter: brightness(0.2) saturate(0.45);
+    }
+    .contact-hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(150deg, rgba(6,18,42,0.98) 0%, rgba(13,31,69,0.8) 40%, rgba(122,14,18,0.55) 100%);
+    }
+    .contact-hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-vivid);
+      padding: 0.35rem 1rem; border: 1px solid rgba(232,32,42,0.4); border-radius: 99px;
+      margin-bottom: 1.5rem; background: rgba(192,21,26,0.1);
+    }
+    .glow-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red-vivid); box-shadow: 0 0 12px var(--red-vivid); margin-right: 0.5rem; }
+
+    .hero-title {
+      font-size: clamp(4rem, 12vw, 10.5rem); line-height: 0.88;
+      background: linear-gradient(175deg, #ffffff 0%, rgba(247,248,252,0.5) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-title .accent { -webkit-text-fill-color: var(--red-vivid); }
+
+    /* hero bottom strip */
+    .hero-strip {
+      display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .strip-card {
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1); border-left: 3px solid var(--red-vivid);
+      padding: 1rem 1.5rem; border-radius: 14px; transition: all 0.3s;
+    }
+    .strip-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+    .strip-card .lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,248,252,0.4); margin-bottom: 0.2rem; }
+    .strip-card .val { font-size: 0.95rem; font-weight: 500; color: #fff; }
+    .strip-card .sub { font-size: 0.8rem; color: var(--red-vivid); margin-top: 0.1rem; }
+
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(247,248,252,0.4); font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, transparent, var(--red-vivid)); animation: scroll-pulse 1.8s ease-in-out infinite; }
+    @keyframes scroll-pulse { 0%,100%{opacity:0.3;transform:scaleY(0.8)} 50%{opacity:1;transform:scaleY(1)} }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap { background: var(--red-vivid); overflow: hidden; padding: 0.8rem 0; }
+    .marquee-track {
+      display: flex; gap: 3rem; white-space: nowrap;
+      animation: marquee 22s linear infinite;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.15em;
+    }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; position: relative; z-index: 1; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.75rem;
+      letter-spacing: 0.25em; text-transform: uppercase; color: var(--red-vivid);
+      margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-label::before { content: ''; display: block; width: 32px; height: 2px; background: var(--red-vivid); }
+    .section-title { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; color: var(--white); }
+    .deco-line { display: block; width: 60px; height: 3px; margin: 1.5rem 0; background: linear-gradient(90deg, var(--red-vivid), transparent); }
+
+    /* ── MAIN CONTACT SECTION ── */
+    .main-contact-section {
+      background: radial-gradient(ellipse at 90% 10%, rgba(192,21,26,0.1) 0%, transparent 55%),
+                  radial-gradient(ellipse at 0% 90%, rgba(22,48,94,0.4) 0%, transparent 55%),
+                  var(--navy);
+    }
+    .contact-main-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; margin-top: 3.5rem; }
+
+    /* Director card */
+    .director-card {
+      border-radius: 28px; overflow: hidden; position: relative;
+    }
+    .director-card-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1619642751034-765adb962a0c?q=80&w=1080&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      filter: brightness(0.18) saturate(0.5);
+      transition: filter 0.5s;
+    }
+    .director-card:hover .director-card-bg { filter: brightness(0.25) saturate(0.65); }
+    .director-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(155deg, rgba(6,18,42,0.96) 0%, rgba(13,31,69,0.9) 60%, rgba(122,14,18,0.5) 100%);
+    }
+    .director-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 3;
+      background: linear-gradient(90deg, var(--red-vivid), transparent);
+    }
+    .director-card-content { position: relative; z-index: 2; padding: 3rem; }
+
+    /* director avatar ring */
+    .avatar-ring {
+      width: 90px; height: 90px; border-radius: 50%;
+      border: 3px solid var(--red-vivid);
+      background: radial-gradient(circle at 40% 35%, rgba(232,32,42,0.3), rgba(6,18,42,0.8));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; margin-bottom: 1.5rem;
+      box-shadow: 0 0 30px rgba(232,32,42,0.3);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .director-card:hover .avatar-ring { box-shadow: 0 0 50px rgba(232,32,42,0.5); transform: scale(1.05); }
+
+    .director-name { font-size: 3.5rem; line-height: 1; color: #fff; }
+    .director-title {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-vivid); margin-top: 0.3rem;
+    }
+
+    /* contact info rows */
+    .info-rows { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .info-row {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.1rem 1.4rem; border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.3s ease; cursor: default;
+    }
+    .info-row:hover { background: rgba(192,21,26,0.12); border-color: rgba(192,21,26,0.4); transform: translateX(4px); }
+
+    .info-icon {
+      width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+      background: rgba(192,21,26,0.15); border: 1px solid rgba(192,21,26,0.3);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .info-row:hover .info-icon { background: rgba(192,21,26,0.35); transform: scale(1.1) rotate(-5deg); }
+
+    .info-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247,248,252,0.4); margin-bottom: 0.15rem; }
+    .info-val { font-size: 1rem; font-weight: 500; color: var(--white); line-height: 1.4; }
+    .info-sub { font-size: 0.8rem; color: rgba(247,248,252,0.5); margin-top: 0.1rem; }
+
+    .reg-footer { margin-top: 2rem; padding: 1.2rem 1.5rem; border-radius: 12px; background: rgba(192,21,26,0.08); border: 1px solid rgba(192,21,26,0.2); display: flex; gap: 2rem; flex-wrap: wrap; }
+    .reg-item .reg-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(247,248,252,0.35); }
+    .reg-item .reg-val { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; color: var(--red-vivid); font-weight: 700; }
+
+    /* ── RIGHT SIDE: company story + social ── */
+    .story-side { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .story-glass {
+      border-radius: 24px; overflow: hidden; position: relative;
+      transition: transform 0.35s ease;
+    }
+    .story-glass:hover { transform: translateY(-5px); }
+
+    .story-glass-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      filter: brightness(0.15) saturate(0.4); transition: filter 0.5s;
+    }
+    .story-glass:hover .story-glass-bg { filter: brightness(0.22) saturate(0.55); }
+    .story-glass-content {
+      position: relative; z-index: 2; padding: 2rem;
+      background: rgba(6,18,42,0.75); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 24px;
+    }
+    .story-glass-content::before {
+      content: ''; position: absolute; left: 0; top: 1.5rem; bottom: 1.5rem;
+      width: 3px; border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, var(--red-vivid), var(--red-dim));
+    }
+
+    .quote-mark { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: var(--red-vivid); line-height: 0.6; opacity: 0.4; float: left; margin-right: 0.5rem; }
+    .quote-body { font-style: italic; font-size: 0.95rem; line-height: 1.7; color: rgba(247,248,252,0.75); }
+    .quote-attr { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red-vivid); margin-top: 1rem; }
+
+    .social-card {
+      border-radius: 20px; padding: 1.8rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .social-card:hover { border-color: rgba(192,21,26,0.3); transform: translateY(-4px); }
+
+    .social-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--red-vivid); margin-bottom: 0.5rem; }
+    .social-desc { font-size: 0.88rem; color: rgba(247,248,252,0.55); line-height: 1.6; }
+    .social-icons-row { display: flex; gap: 0.75rem; margin-top: 1.2rem; }
+    .social-icon {
+      width: 50px; height: 50px; border-radius: 14px; font-size: 1.4rem;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(192,21,26,0.12); border: 1px solid rgba(192,21,26,0.25);
+      transition: all 0.25s;
+    }
+    .social-icon:hover { background: rgba(192,21,26,0.3); border-color: var(--red-vivid); transform: translateY(-4px) rotate(-5deg); }
+
+    /* ── MAP / LOCATION SECTION ── */
+    .location-section {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+      border-top: 1px solid rgba(192,21,26,0.15);
+      border-bottom: 1px solid rgba(192,21,26,0.15);
+    }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+
+    .location-map-card {
+      border-radius: 24px; overflow: hidden; position: relative; aspect-ratio: 4/3;
+    }
+    .location-map-card-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1607853554432-78cff0a37df0?q=80&w=1080&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      filter: brightness(0.2) saturate(0.4);
+      transition: filter 0.5s, transform 0.5s;
+    }
+    .location-map-card:hover .location-map-card-bg { filter: brightness(0.3) saturate(0.6); transform: scale(1.04); }
+    .location-map-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(145deg, rgba(6,18,42,0.9) 0%, rgba(122,14,18,0.4) 100%);
+    }
+    .location-map-card::after {
+      content: ''; position: absolute; inset: 0; z-index: 2; border-radius: 24px;
+      border: 1px solid rgba(192,21,26,0.3); transition: border-color 0.3s;
+    }
+    .location-map-card:hover::after { border-color: rgba(192,21,26,0.6); }
+
+    .location-pin {
+      position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      text-align: center;
+    }
+    .pin-pulse {
+      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 1rem;
+      background: var(--red-vivid);
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      box-shadow: 0 0 0 0 rgba(232,32,42,0.6);
+      animation: pin-ping 2s ease-out infinite;
+    }
+    @keyframes pin-ping {
+      0%  { box-shadow: 0 0 0 0 rgba(232,32,42,0.6); }
+      70% { box-shadow: 0 0 0 25px rgba(232,32,42,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(232,32,42,0); }
+    }
+    .pin-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: #fff; }
+    .pin-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(247,248,252,0.6); margin-top: 0.2rem; }
+
+    .location-details { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .location-row {
+      display: flex; gap: 1.2rem; align-items: flex-start; padding: 1.4rem;
+      border-radius: 18px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07); transition: all 0.3s;
+    }
+    .location-row:hover { background: rgba(192,21,26,0.08); border-color: rgba(192,21,26,0.3); transform: translateX(5px); }
+    .location-icon { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: rgba(192,21,26,0.15); border: 1px solid rgba(192,21,26,0.25); transition: all 0.3s; }
+    .location-row:hover .location-icon { background: rgba(192,21,26,0.3); transform: rotate(-5deg); }
+    .location-row-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247,248,252,0.4); margin-bottom: 0.2rem; }
+    .location-row-val { font-size: 1rem; font-weight: 500; color: #fff; line-height: 1.4; }
+
+    /* ── PROMISE SECTION ── */
+    .promise-section { background: var(--navy); }
+    .promise-wrap {
+      border-radius: 28px; overflow: hidden; position: relative;
+    }
+    .promise-wrap-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1586227740560-8cf2732c1531?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      filter: brightness(0.13) saturate(0.4);
+    }
+    .promise-wrap-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(6,18,42,0.98) 0%, rgba(122,14,18,0.65) 55%, rgba(6,18,42,0.95) 100%);
+    }
+    .promise-inner { position: relative; z-index: 2; padding: 5rem 4rem; }
+    .promise-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; }
+
+    .promise-text .big-line {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5.5vw, 5rem); line-height: 0.95; color: #fff;
+    }
+    .promise-text .big-line .red { color: var(--red-vivid); }
+    .promise-text p { color: rgba(247,248,252,0.62); line-height: 1.8; margin-top: 1.5rem; font-size: 1rem; max-width: 480px; }
+
+    .service-list-mini { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .service-tag {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; font-weight: 700;
+      padding: 0.35rem 0.9rem; border-radius: 99px;
+      border: 1px solid rgba(192,21,26,0.35); background: rgba(192,21,26,0.1);
+      color: var(--red-vivid); transition: all 0.2s;
+    }
+    .service-tag:hover { background: rgba(192,21,26,0.25); border-color: var(--red-vivid); }
+
+    .cta-box {
+      background: rgba(6,18,42,0.65); backdrop-filter: blur(20px);
+      border: 1px solid rgba(192,21,26,0.35); border-radius: 24px; padding: 2.8rem; text-align: center;
+    }
+    .cta-box .phone-big { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: #fff; line-height: 1; }
+    .cta-box .phone-num { font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; color: var(--red-vivid); line-height: 1; }
+    .cta-box p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(247,248,252,0.45); margin-top: 0.5rem; }
+    .cta-divider { width: 40px; height: 2px; background: var(--red-vivid); margin: 1.2rem auto; }
+
+    .btn-call {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.12em;
+      font-size: 1rem; padding: 1rem 2.5rem; border-radius: 10px;
+      background: linear-gradient(135deg, var(--red-vivid), var(--red-dim));
+      border: none; color: #fff; cursor: pointer; margin-top: 1.5rem;
+      transition: all 0.3s; box-shadow: 0 6px 25px rgba(192,21,26,0.4);
+      width: 100%;  justify-content: center;
+    }
+    .btn-call:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(232,32,42,0.55); }
+
+    .owned-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; padding: 0.35rem 0.9rem; border-radius: 99px; border: 1px solid rgba(192,21,26,0.3); color: var(--red-vivid); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); border-top: 1px solid rgba(192,21,26,0.2); padding: 3rem 2rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
+    .footer-brand h3 { font-size: 2.5rem; line-height: 1; }
+    .footer-brand p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; color: rgba(247,248,252,0.4); margin-top: 0.25rem; }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-bottom p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; color: rgba(247,248,252,0.3); }
+
+    /* ANIMATIONS */
+    @keyframes fade-up { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .anim-1 { animation: fade-up 0.8s ease both; }
+    .anim-2 { animation: fade-up 0.8s 0.15s ease both; }
+    .anim-3 { animation: fade-up 0.8s 0.3s ease both; }
+    .anim-4 { animation: fade-up 0.8s 0.45s ease both; }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px) {
+      .contact-main-grid { grid-template-columns: 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+      .promise-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width:700px) { .nav-links { display:none; } }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav id="nav">
+    <div class="nav-logo">
+      <div class="ring">🔴</div>
+      <div>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.06em;">
+          <span style="color:var(--red-vivid)">LETABA</span> TYRE
+        </span>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:rgba(247,248,252,0.4);text-transform:uppercase;">SPECIALIST PTY LTD • KURUMAN</div>
+      </div>
+    </div>
+    <div class="nav-links" style="display:flex;gap:0.5rem;">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <button class="btn-primary">📞 083 270 5304</button>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="contact-hero">
+    <div class="contact-hero-bg"></div>
+    <div class="contact-hero-content">
+
+      <div class="eyebrow anim-1">
+        <span class="glow-dot"></span>
+        Get In Touch &nbsp;·&nbsp; C10 Cardington, Kuruman 8460
+      </div>
+
+      <h1 class="hero-title anim-2">
+        CONTACT<br>
+        <span class="accent">US</span>
+      </h1>
+
+      <p class="anim-3" style="font-size:1.1rem;font-weight:300;line-height:1.7;color:rgba(247,248,252,0.65);max-width:540px;margin:1.5rem 0 0;">
+        We're located at C10 Cardington, Kuruman 8460 in the Joe Morolong Municipality, Northern Cape. Call, email, or come in — we're ready to help.
+      </p>
+
+      <div class="hero-strip anim-4">
+        <div class="strip-card">
+          <div class="lbl">Director</div>
+          <div class="val">Abram Letaba</div>
+          <div class="sub">Position Held: Director</div>
+        </div>
+        <div class="strip-card">
+          <div class="lbl">Phone / WhatsApp</div>
+          <div class="val">083 270 5304</div>
+          <div class="sub">Call or message anytime</div>
+        </div>
+        <div class="strip-card">
+          <div class="lbl">Address</div>
+          <div class="val">C10 Cardington, Kuruman 8460</div>
+          <div class="sub">Joe Morolong, Northern Cape</div>
+        </div>
+        <div class="strip-card">
+          <div class="lbl">Established</div>
+          <div class="val">Monday, 27 February 2023</div>
+          <div class="sub">🇿🇦 100% Black Owned</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MARQUEE ═══════════════ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>📞 083 270 5304</span>
+      <span>◈ C10 CARDINGTON KURUMAN</span>
+      <span>◈ JOE MOROLONG MUNICIPALITY</span>
+      <span>◈ NORTHERN CAPE</span>
+      <span>◈ ABRAM LETABA · DIRECTOR</span>
+      <span>◈ REG: 2023/600137/07</span>
+      <span>◈ WE DELIVER GOOD SERVICES</span>
+      <span>📞 083 270 5304</span>
+      <span>◈ C10 CARDINGTON KURUMAN</span>
+      <span>◈ JOE MOROLONG MUNICIPALITY</span>
+      <span>◈ NORTHERN CAPE</span>
+      <span>◈ ABRAM LETABA · DIRECTOR</span>
+      <span>◈ REG: 2023/600137/07</span>
+      <span>◈ WE DELIVER GOOD SERVICES</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN CONTACT ═══════════════ -->
+  <section class="main-contact-section" id="contact">
+    <div class="section-inner">
+      <div class="section-label">Reach Out</div>
+      <h2 class="section-title">Director &amp;<br><span style="color:var(--red-vivid)">Contact Details</span></h2>
+
+      <div class="contact-main-grid">
+
+        <!-- Director card -->
+        <div class="director-card">
+          <div class="director-card-bg"></div>
+          <div class="director-card-content">
+
+            <div class="avatar-ring">👤</div>
+
+            <h3 class="director-name">Abram<br>Letaba</h3>
+            <div class="director-title">Position Held: Director · Letaba Tyre Specialist PTY Ltd</div>
+
+            <div class="info-rows">
+              <div class="info-row">
+                <div class="info-icon">📞</div>
+                <div>
+                  <div class="info-label">Phone / WhatsApp</div>
+                  <div class="info-val">083 270 5304</div>
+                  <div class="info-sub">Call or message directly</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon">📧</div>
+                <div>
+                  <div class="info-label">Email — Primary</div>
+                  <div class="info-val">lerothodi6601letaba@icloud.com</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon">📬</div>
+                <div>
+                  <div class="info-label">Email — Secondary</div>
+                  <div class="info-val">letabaletaba27@gmail.com</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon">🏢</div>
+                <div>
+                  <div class="info-label">Company Address</div>
+                  <div class="info-val">C10 Cardington, Kuruman 8460</div>
+                  <div class="info-sub">Joe Morolong Municipality, Northern Cape</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="reg-footer">
+              <div class="reg-item">
+                <div class="reg-lbl">Registration</div>
+                <div class="reg-val">2023/600137/07</div>
+              </div>
+              <div class="reg-item">
+                <div class="reg-lbl">Tax Number</div>
+                <div class="reg-val">9753754184</div>
+              </div>
+              <div class="reg-item">
+                <div class="reg-lbl">Established</div>
+                <div class="reg-val">27 Feb 2023</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right side: story + social -->
+        <div class="story-side">
+
+          <!-- founding quote -->
+          <div class="story-glass">
+            <div class="story-glass-bg" style="background-image:url('https://images.unsplash.com/photo-1621777413339-4fd564212c71?q=80&w=1080&auto=format&fit=crop');"></div>
+            <div class="story-glass-content" style="padding-left:2.5rem;">
+              <div class="quote-mark">"</div>
+              <p class="quote-body">The aim of starting this business is to create jobs to reduce unemployment within our community. As a black owned business I saw potential within our community that needs to be empowered by companies that have the same potential with passion.</p>
+              <div class="quote-attr">— Abram Letaba, Director · Est. 27 Feb 2023</div>
+            </div>
+          </div>
+
+          <!-- marketing / social -->
+          <div class="social-card">
+            <div class="social-title">📱 MARKETING & VISIBILITY</div>
+            <p class="social-desc">"In our image we make sure our clients see our profitable work within our social pages — especially after delivering good services and seeing our customers happy."</p>
+            <div class="social-icons-row">
+              <div class="social-icon">📘</div>
+              <div class="social-icon">📷</div>
+              <div class="social-icon">📞</div>
+              <div class="social-icon">⚙️</div>
+            </div>
+            <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;letter-spacing:0.08em;color:rgba(247,248,252,0.4);margin-top:1rem;">We share every job — puncture repairs, alignments, exhaust — follow us!</p>
+          </div>
+
+          <!-- specialized work tags -->
+          <div class="social-card">
+            <div class="social-title">🔧 SPECIALIZED WORK</div>
+            <div class="service-list-mini" style="margin-top:0.75rem;">
+              <span class="service-tag">🛞 Tyre Repair</span>
+              <span class="service-tag">⚖️ Wheel Balancing</span>
+              <span class="service-tag">📐 Wheel Alignment</span>
+              <span class="service-tag">💰 Tyre Sales</span>
+              <span class="service-tag">🔊 Exhaust Repair</span>
+              <span class="service-tag">🔩 Shocks Repair</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ LOCATION ═══════════════ -->
+  <section class="location-section">
+    <div class="section-inner">
+      <div class="section-label">Where To Find Us</div>
+      <h2 class="section-title">Our <span style="color:var(--red-vivid)">Location</span></h2>
+      <span class="deco-line"></span>
+
+      <div class="location-grid">
+
+        <!-- visual map card -->
+        <div class="location-map-card">
+          <div class="location-map-card-bg"></div>
+          <div class="location-pin">
+            <div class="pin-pulse">📍</div>
+            <div class="pin-label">C10 CARDINGTON</div>
+            <div class="pin-sub">Kuruman 8460 · Northern Cape</div>
+          </div>
+        </div>
+
+        <!-- location details -->
+        <div class="location-details">
+          <div class="location-row">
+            <div class="location-icon">🏠</div>
+            <div>
+              <div class="location-row-lbl">Street Address</div>
+              <div class="location-row-val">C10 Cardington, Kuruman 8460</div>
+            </div>
+          </div>
+          <div class="location-row">
+            <div class="location-icon">🏛️</div>
+            <div>
+              <div class="location-row-lbl">Municipality</div>
+              <div class="location-row-val">Joe Morolong Local Municipality</div>
+            </div>
+          </div>
+          <div class="location-row">
+            <div class="location-icon">🗺️</div>
+            <div>
+              <div class="location-row-lbl">Province</div>
+              <div class="location-row-val">Northern Cape, South Africa</div>
+            </div>
+          </div>
+          <div class="location-row">
+            <div class="location-icon">📮</div>
+            <div>
+              <div class="location-row-lbl">Postal Code</div>
+              <div class="location-row-val">8460</div>
+            </div>
+          </div>
+          <div class="location-row">
+            <div class="location-icon">🕐</div>
+            <div>
+              <div class="location-row-lbl">Availability</div>
+              <div class="location-row-val">Call 083 270 5304 to confirm hours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROMISE + CTA ═══════════════ -->
+  <section class="promise-section">
+    <div class="section-inner">
+      <div class="promise-wrap">
+        <div class="promise-wrap-bg"></div>
+        <div class="promise-inner">
+          <div class="promise-grid">
+            <div class="promise-text">
+              <div class="section-label" style="color:var(--red-vivid);">Our Promise</div>
+              <div class="big-line">
+                "TO OBEY &amp;<br>LISTEN TO THE<br>
+                <span class="red">CUSTOMER'S NEED"</span>
+              </div>
+              <p>That's our vision. From the first tyre repair to the last exhaust replacement, every job at Letaba Tyre Specialist is done with quality, precision, and pride — exactly as the customer requires.</p>
+              <div class="service-list-mini">
+                <span class="service-tag">Puncture Repair</span>
+                <span class="service-tag">Wheel Balancing</span>
+                <span class="service-tag">Wheel Alignment</span>
+                <span class="service-tag">Tyre Sales</span>
+                <span class="service-tag">Exhaust Repair</span>
+                <span class="service-tag">Shocks Repair</span>
+              </div>
+            </div>
+
+            <div class="cta-box">
+              <div class="phone-big">CALL US NOW</div>
+              <div class="phone-num">083 270<br>5304</div>
+              <p>Abram Letaba · Director</p>
+              <div class="cta-divider"></div>
+              <p style="font-size:0.75rem;">lerothodi6601letaba@icloud.com</p>
+              <p style="font-size:0.75rem;margin-top:0.3rem;">letabaletaba27@gmail.com</p>
+              <button class="btn-call">📞 CALL DIRECTOR NOW</button>
+              <div style="margin-top:1.2rem;">
+                <span class="owned-badge">🇿🇦 100% Black Owned</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3><span style="color:var(--red-vivid)">LETABA</span> TYRE<br>SPECIALIST</h3>
+        <p>PTY LTD · KURUMAN 8460 · EST. 2023</p>
+      </div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-size:1.1rem;color:rgba(247,248,252,0.5);">
+        "To obey and listen to the customer's need<br>— that is our vision."
+      </div>
+      <button class="btn-primary" style="font-size:1rem;padding:0.9rem 2rem;">
+        📞 CALL 083 270 5304
+      </button>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2023 Letaba Tyre Specialist (PTY) Ltd · Reg: 2023/600137/07 · Tax: 9753754184 · C10 Cardington, Kuruman, Northern Cape</p>
+      <span class="owned-badge">🇿🇦 100% Black Owned</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+
+</body>
+</html>
